@@ -351,6 +351,22 @@ Based on both theoretical statistical principles and experimental evidence from 
 
 ---
 
+## 8. Exploratory Data Analysis & Gestalt Principles in Dashboard Design
+
+### 8.1 Exploratory Data Analysis (EDA) Coverage
+- **Trend Analysis (`dataset/season_trends.csv`, `chart11_season_trends.png`, `#chart-season-trends`)**: Tracks season-by-season IPL runs, trees planted (`Dot_Balls × 19`), and league strike rate from 2008 to 2026 using line and area charts.
+- **Distribution Analysis (`chart12_distribution_boxplot.png`, `#chart-efficiency-hist`)**: Evaluates the spread and frequency of `Efficiency_Score` across the population via a 15–20 bin histogram (with mean and median markers) alongside a franchise-level box plot comparing median, interquartile range (IQR), and outliers across top IPL teams.
+- **Correlation Analysis (`chart13_correlation_heatmap.png`, `chart1_runs_vs_dot.png`, `chart2_strike_rate_vs_efficiency.png`, `#chart-correlation-scatter`)**: Quantifies pairwise linear relationships using a Pearson $r$ correlation heatmap across 8 batting and sustainability features and interactive scatter plots.
+
+### 8.2 Application of Gestalt Principles
+1. **Figure-Ground**: High-contrast dark canvas (`#070709`) paired with elevated glassmorphic card surfaces (`#121217`) and neon accent highlights (`#00ff66`, `#00ccff`, `#ff5500`) clearly separates data visuals from the background.
+2. **Proximity**: Related KPI counters, chart panels, filter controls, and pipeline stages are grouped tightly inside dedicated grid sections (`.charts-grid`, `.counter-grid`) with consistent spacing.
+3. **Similarity**: Consistent color encoding across all charts and tables—blue for Linear Regression, orange for Random Forest, green for XGBoost/sustainability—lets users recognize model and metric families at a glance.
+4. **Closure**: Bordered card containers (`.glass-panel`, `.chart-wrapper`, `.counter-card`) enclose each visual unit so the eye perceives complete, self-contained analytical modules.
+5. **Continuity**: Time-series line/area trends (2008–2026), regression trendlines on scatter plots, and the 6-stage sequential pipeline layout guide the viewer's eye smoothly along natural directional paths.
+
+---
+
 *Document generated from live experimental results using the Howzat! IPL Analytics Pipeline.*  
 *All metrics computed on a gold-standard held-out test set of 114 batsman profiles.*  
 *Reproducible with `random_state=42` in all sampling and model training scripts.*

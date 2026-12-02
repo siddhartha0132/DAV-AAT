@@ -205,6 +205,9 @@ async function loadDashboardData() {
     updateSdgDOM(sdgData);
     renderSdgCharts(sdgData);
 
+    // 4. Fetch Exploratory Data Analysis (Trends, Distribution, Correlation)
+    await loadEdaData();
+
     // #15 — Remove loading skeleton once data is in
     document.querySelectorAll('[data-loading="true"]').forEach(el => {
       el.removeAttribute('data-loading');
@@ -998,4 +1001,178 @@ document.addEventListener('DOMContentLoaded', () => {
   document.querySelectorAll('.nav-item[data-section="implementation"]').forEach(btn => {
     btn.addEventListener('click', () => setTimeout(loadPrism, 300));
   });
+  const edaTeamFilter = document.getElementById("eda-team-filter");
+  const ovTeamFilter = document.getElementById("ov-team-filter");
+  if (edaTeamFilter) {
+    edaTeamFilter.addEventListener("change", () => {
+      if (ovTeamFilter) ovTeamFilter.value = edaTeamFilter.value;
+      loadEdaData(edaTeamFilter.value);
+    });
+  }
+  if (ovTeamFilter) {
+    ovTeamFilter.addEventListener("change", () => {
+      if (edaTeamFilter) edaTeamFilter.value = ovTeamFilter.value;
+      loadEdaData(ovTeamFilter.value);
+    });
+  }
 });
+
+async function loadEdaData(team = "") {
+  try {
+    const url = team ? `/api/eda?team=${encodeURIComponent(team)}` : "/api/eda";
+    const res = await fetch(url);
+    const eda = await res.json();
+
+    ["eda-team-filter", "ov-team-filter"].forEach(id => {
+      const sel = document.getElementById(id);
+      if (sel && sel.options.length <= 1 && Array.isArray(eda.teams)) {
+        eda.teams.forEach(t => {
+          const opt = document.createElement("option");
+          opt.value = t;
+          opt.textContent = t;
+          sel.appendChild(opt);
+        });
+        if (team) sel.value = team;
+      }
+    });
+
+    if (eda.distribution) {
+      const cleanEl = document.getElementById("ov-clean-count");
+      const meanEl = document.getElementById("ov-mean-eff");
+      const scopeEl = document.getElementById("ov-scope-badge");
+      const distEl = document.getElementById("ov-dist-insight");
+      if (cleanEl) cleanEl.textContent = eda.distribution.count.toLocaleString();
+      if (meanEl) meanEl.textContent = eda.distribution.mean;
+      if (scopeEl) scopeEl.textContent = `Showing ${eda.team} (${eda.distribution.count} profiles)`;
+      if (distEl) {
+        distEl.innerHTML = `n = <strong>${eda.distribution.count}</strong> · Mean: <strong>${eda.distribution.mean}</strong> · Median: <strong>${eda.distribution.median}</strong> · SD: <strong>${eda.distribution.std}</strong>`;
+      }
+    }
+
+    const corrText = (eda.distribution && eda.correlations)
+      ? `Scope: <strong>${eda.team}</strong> (n=${eda.distribution.count}) · Pearson r: Runs–Dots = <strong>${eda.correlations.runs_vs_dots}</strong>, SR–Efficiency = <strong>${eda.correlations.sr_vs_efficiency}</strong>, Trees–Efficiency = <strong>${eda.correlations.trees_vs_efficiency}</strong>`
+      : "";
+    ["eda-corr-summary", "ov-corr-summary"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el && corrText) el.innerHTML = corrText;
+    });
+
+    renderEdaCharts(eda);
+  } catch (err) {
+    console.error("Error loading EDA data:", err);
+  }
+}
+
+function renderEdaCharts(eda) {
+  const renderTrendOn = (canvasId, key) => {
+    const ctx = document.getElementById(canvasId);
+    if (!ctx || !eda.trends) return;
+    if (charts[key]) charts[key].destroy();
+    charts[key] = new Chart(ctx, {
+      type: "line",
+      data: {
+        labels: eda.trends.seasons,
+        datasets: [
+          {
+            label: "Trees Planted (k)",
+            data: eda.trends.trees.map(v => +(v / 1000).toFixed(1)),
+            borderColor: "#00ff66",
+            backgroundColor: "rgba(0, 255, 102, 0.14)",
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+          },
+          {
+            label: "Total Runs (k)",
+            data: eda.trends.runs.map(v => +(v / 1000).toFixed(1)),
+            borderColor: "#00ccff",
+            backgroundColor: "rgba(0, 204, 255, 0.10)",
+            fill: true,
+            tension: 0.3,
+            pointRadius: 3
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { labels: { color: "#ccc" } } },
+        scales: {
+          x: { ticks: { color: "#999" }, grid: { color: "rgba(255,255,255,0.05)" } },
+          y: { ticks: { color: "#999" }, grid: { color: "rgba(255,255,255,0.05)" } }
+        }
+      }
+    });
+  };
+
+  const renderHistOn = (canvasId, key) => {
+    const ctx = document.getElementById(canvasId);
+    if (!ctx || !eda.distribution) return;
+    if (charts[key]) charts[key].destroy();
+    charts[key] = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels: eda.distribution.labels,
+        datasets: [{
+          label: "Player Count",
+          data: eda.distribution.counts,
+          backgroundColor: "rgba(0, 204, 255, 0.7)",
+          borderColor: "#00ccff",
+          borderWidth: 1
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: "#999", maxRotation: 45 }, grid: { display: false } },
+          y: { ticks: { color: "#999" }, grid: { color: "rgba(255,255,255,0.05)" } }
+        }
+      }
+    });
+  };
+
+  const renderScatterOn = (canvasId, key) => {
+    const ctx = document.getElementById(canvasId);
+    if (!ctx || !Array.isArray(eda.scatter)) return;
+    if (charts[key]) charts[key].destroy();
+    charts[key] = new Chart(ctx, {
+      type: "scatter",
+      data: {
+        datasets: [{
+          label: "Batsman (Dot Balls vs Runs)",
+          data: eda.scatter.map(p => ({ x: p.Dot_Balls, y: p.Runs, name: p.Player_Name, team: p.Team })),
+          backgroundColor: "rgba(0, 255, 102, 0.65)",
+          pointRadius: 3.5
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { labels: { color: "#ccc" } },
+          tooltip: {
+            callbacks: {
+              label: c => {
+                const pt = c.raw;
+                return `${pt.name} (${pt.team}): ${pt.x} dots, ${pt.y} runs`;
+              }
+            }
+          }
+        },
+        scales: {
+          x: { title: { display: true, text: "Dot Balls", color: "#999" }, ticks: { color: "#999" }, grid: { color: "rgba(255,255,255,0.05)" } },
+          y: { title: { display: true, text: "Runs", color: "#999" }, ticks: { color: "#999" }, grid: { color: "rgba(255,255,255,0.05)" } }
+        }
+      }
+    });
+  };
+
+  renderTrendOn("chart-season-trends", "seasonTrends");
+  renderTrendOn("ov-chart-trends", "ovSeasonTrends");
+  renderHistOn("chart-efficiency-hist", "efficiencyHist");
+  renderHistOn("ov-chart-hist", "ovEfficiencyHist");
+  renderScatterOn("chart-correlation-scatter", "corrScatter");
+  renderScatterOn("ov-chart-scatter", "ovCorrScatter");
+}

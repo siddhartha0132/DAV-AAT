@@ -18,83 +18,226 @@
 <!-- ═══════════════════════════════════════
      LANDING PAGE — HOME VIEW
 ════════════════════════════════════════ -->
-<section id="home-page">
+<section id="home-page" style="background: #ffffff; color: #111827; font-family: inherit;">
 
-  <!-- Sticky Nav Bar -->
-  <nav class="lp-nav">
-    <a class="lp-nav-brand" href="#" id="lp-brand-logo" onclick="return false;">
-      <img src="/assets/images/ipl_logo.png" alt="IPL Logo">
-      <div class="lp-nav-brand-text">
-        <div class="lp-nav-brand-name">Howzat!</div>
-        <div class="lp-nav-brand-sub">IPL Analytics v2.0</div>
+  <!-- 1. FULL-BLEED CINEMATIC CRICKET HERO (Matches Reference Design) -->
+  <div style="position: relative; min-height: 86vh; background: linear-gradient(90deg, rgba(10,12,15,0.88) 0%, rgba(10,12,15,0.42) 48%, rgba(10,12,15,0.86) 100%), linear-gradient(180deg, rgba(10,12,15,0.68) 0%, rgba(10,12,15,0.18) 45%, rgba(10,12,15,0.82) 100%), url('/assets/images/hero_cricket.jpg') center top / cover no-repeat; color: #ffffff; display: flex; flex-direction: column; justify-content: space-between; overflow: hidden;">
+
+    <!-- Subtle giant background watermark ("cricket") -->
+    <div style="position: absolute; bottom: -2%; left: 50%; transform: translateX(-50%); font-size: clamp(7rem, 22vw, 19rem); font-weight: 900; letter-spacing: 0.04em; color: rgba(255,255,255,0.06); pointer-events: none; user-select: none; line-height: 0.85; white-space: nowrap; z-index: 1;">
+      cricket
+    </div>
+
+    <!-- Transparent Top Nav Bar -->
+    <nav style="position: relative; z-index: 5; display: flex; align-items: center; justify-content: space-between; padding: 1.35rem 5vw; gap: 1rem;">
+      <a href="#" id="lp-brand-logo" onclick="return false;" style="display: flex; align-items: center; gap: 0.65rem; text-decoration: none; color: #ffffff;">
+        <img src="/assets/images/ipl_logo.png" alt="Howzat Logo" style="height: 42px; width: auto;">
+        <div>
+          <div style="font-weight: 900; font-size: 1.1rem; letter-spacing: 0.04em; line-height: 1.1; text-transform: uppercase;">HOWZAT!</div>
+          <div style="font-size: 0.65rem; color: #94a3b8; letter-spacing: 0.1em; text-transform: uppercase;">IPL Analytics</div>
+        </div>
+      </a>
+
+      <div style="display: flex; align-items: center; gap: 1.75rem; flex-wrap: wrap; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;">
+        <a href="#home-page" style="color: #ffffff; text-decoration: none; border-bottom: 2px solid #ffffff; padding-bottom: 0.25rem;">HOME</a>
+        <a href="#" onclick="document.getElementById('lp-hero-enter').click(); return false;" style="color: #cbd5e1; text-decoration: none;">DASHBOARD</a>
+        <a href="#" onclick="document.getElementById('lp-hero-enter').click(); setTimeout(()=>document.querySelector('.nav-item[data-section=results]')?.click(), 80); return false;" style="color: #cbd5e1; text-decoration: none;">CHARTS</a>
+        <a href="#" onclick="document.getElementById('lp-hero-enter').click(); setTimeout(()=>document.querySelector('.nav-item[data-section=leaderboard]')?.click(), 80); return false;" style="color: #cbd5e1; text-decoration: none;">LEADERBOARD</a>
+        <a href="#" onclick="document.getElementById('lp-hero-enter').click(); setTimeout(()=>document.querySelector('.nav-item[data-section=sdg]')?.click(), 80); return false;" style="color: #cbd5e1; text-decoration: none;">SUSTAINABILITY</a>
       </div>
-    </a>
-  </nav>
 
-  <!-- Hero -->
-  <div class="lp-hero">
-    <h1 class="lp-headline">
-      IPL Batting <span class="hl-green">Efficiency</span> <span class="hl-orange">Analysis</span>
-    </h1>
-    <p class="lp-tagline">
-      Evaluating <strong>Statistical Sampling Techniques</strong> and <strong>Machine Learning Models</strong><br>
-      Using IPL Data (2008–2025)
-    </p>
-    <div class="lp-cta-group">
-      <button class="lp-btn-primary" id="lp-hero-enter">
-        <i class="fa-solid fa-chart-line"></i> Enter Dashboard
-      </button>
+      <div style="display: flex; align-items: center; gap: 1.1rem; color: #e2e8f0; font-size: 0.95rem;">
+        <button onclick="document.getElementById('lp-hero-enter').click()" title="Open Dashboard" style="background: none; border: none; color: #ffffff; cursor: pointer; font-size: 0.95rem;">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+        <button onclick="document.getElementById('lp-hero-enter').click()" title="All Modules" style="background: none; border: none; color: #ffffff; cursor: pointer; font-size: 1rem;">
+          <i class="fa-solid fa-grip"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Hero Grid (Left Headline + CTA | Right Recent Insight Card) -->
+    <div style="position: relative; z-index: 4; max-width: 1320px; width: 100%; margin: 0 auto; padding: 3rem 5vw 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2.5rem;">
+
+      <!-- Left Digest Column -->
+      <div style="max-width: 440px;">
+        <div style="font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: #cbd5e1; margin-bottom: 0.75rem;">
+          ANALYTICS DIGEST
+        </div>
+        <h1 style="font-size: clamp(2.25rem, 4.2vw, 3.35rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; color: #ffffff; margin: 0 0 1.1rem 0;">
+          Detailed IPL cricket analytics &amp; insights
+        </h1>
+        <p style="font-size: 0.9rem; line-height: 1.65; color: #cbd5e1; margin: 0 0 1.75rem 0;">
+          Real ball-by-ball Cricsheet data (2008–2026) covering data preparation, season trends, distribution box plots, Pearson correlation heatmaps, and Green Dot Ball impact.
+        </p>
+        <button id="lp-hero-enter" style="background: #e03e2d; color: #ffffff; border: none; border-radius: 999px; padding: 0.85rem 2rem; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; box-shadow: 0 10px 25px rgba(224, 62, 45, 0.35); transition: transform 0.18s ease;">
+          ENTER DASHBOARD
+        </button>
+      </div>
+
+      <!-- Right Recent Post / Insight Card -->
+      <div onclick="document.getElementById('lp-hero-enter').click()" style="width: 265px; cursor: pointer; background: rgba(15, 18, 24, 0.55); backdrop-filter: blur(8px); padding: 0.9rem; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12);">
+        <div style="font-size: 0.88rem; font-weight: 700; color: #ffffff; margin-bottom: 0.65rem;">Recent Insight</div>
+        <img src="/assets/images/chart11_season_trends.png" alt="IPL Season Trends" style="width: 100%; height: 138px; object-fit: cover; border-radius: 6px; display: block; margin-bottom: 0.7rem; background: #070709;">
+        <div style="font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #f59e0b; margin-bottom: 0.35rem;">
+          TRENDING &nbsp;·&nbsp; <span style="color: #94a3b8;">2008–2026</span>
+        </div>
+        <div style="font-size: 0.95rem; font-weight: 700; line-height: 1.35; color: #ffffff;">
+          Season trends &amp; Green Dot Ball sustainability growth
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Hero Utility Row -->
+    <div style="position: relative; z-index: 4; display: flex; align-items: center; justify-content: space-between; padding: 1.25rem 5vw 1.6rem; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #cbd5e1;">
+      <a href="#hp-ticker" style="color: #ffffff; text-decoration: none; display: inline-flex; align-items: center; gap: 0.45rem;">
+        <i class="fa-solid fa-arrow-down"></i> SCROLL DOWN
+      </a>
+      <div style="display: flex; align-items: center; gap: 1rem; font-size: 0.82rem; color: #cbd5e1;">
+        <span title="Python 3"><i class="fa-brands fa-python"></i></span>
+        <span title="Flask"><i class="fa-solid fa-flask"></i></span>
+        <span title="Chart.js"><i class="fa-solid fa-chart-line"></i></span>
+        <span title="UN SDG 13 & 15"><i class="fa-solid fa-leaf"></i></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. 4-CARD SCOREBOARD / METRIC TICKER STRIP (Matches Reference 4 White Match Cards) -->
+  <div id="hp-ticker" style="background: #ededed; padding: 2.5rem 5vw;">
+    <div style="max-width: 1260px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem;">
+
+      <div onclick="document.getElementById('lp-hero-enter').click()" style="background: #ffffff; border-radius: 6px; padding: 1.35rem 1.25rem; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05); cursor: pointer;">
+        <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-bottom: 0.55rem;">Cricsheet 2008–2026</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.45rem;">
+          <i class="fa-solid fa-database" style="color: #e03e2d; font-size: 1.15rem;"></i>
+          <span style="font-size: 1.45rem; font-weight: 900; color: #0f172a; letter-spacing: -0.02em;">570 - 1,247</span>
+          <i class="fa-solid fa-table" style="color: #16a34a; font-size: 1.15rem;"></i>
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: #1e293b;">Profiles · Match Files</div>
+        <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.15rem;">Cleaned Population</div>
+      </div>
+
+      <div onclick="document.getElementById('lp-hero-enter').click()" style="background: #ffffff; border-radius: 6px; padding: 1.35rem 1.25rem; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05); cursor: pointer;">
+        <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-bottom: 0.55rem;">ML Sampling Benchmark</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.45rem;">
+          <i class="fa-solid fa-robot" style="color: #2563eb; font-size: 1.15rem;"></i>
+          <span style="font-size: 1.45rem; font-weight: 900; color: #0f172a; letter-spacing: -0.02em;">1.00 - 0.98</span>
+          <i class="fa-solid fa-bolt" style="color: #f59e0b; font-size: 1.15rem;"></i>
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: #1e293b;">LR vs XGBoost (R²)</div>
+        <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.15rem;">Simple Random (n=150)</div>
+      </div>
+
+      <div onclick="document.getElementById('lp-hero-enter').click()" style="background: #ffffff; border-radius: 6px; padding: 1.35rem 1.25rem; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05); cursor: pointer;">
+        <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-bottom: 0.55rem;">Pearson Correlation (r)</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.45rem;">
+          <i class="fa-solid fa-chart-area" style="color: #0ea5e9; font-size: 1.15rem;"></i>
+          <span style="font-size: 1.45rem; font-weight: 900; color: #0f172a; letter-spacing: -0.02em;">0.99 - 0.76</span>
+          <i class="fa-solid fa-fire" style="color: #ea580c; font-size: 1.15rem;"></i>
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: #1e293b;">Runs·Dots | SR·Eff</div>
+        <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.15rem;">8-Feature Heatmap</div>
+      </div>
+
+      <div onclick="document.getElementById('lp-hero-enter').click()" style="background: #ffffff; border-radius: 6px; padding: 1.35rem 1.25rem; text-align: center; box-shadow: 0 4px 14px rgba(0,0,0,0.05); cursor: pointer;">
+        <div style="font-size: 0.7rem; font-weight: 600; color: #64748b; margin-bottom: 0.55rem;">Green Dot Ball Impact</div>
+        <div style="display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.45rem;">
+          <i class="fa-solid fa-seedling" style="color: #16a34a; font-size: 1.15rem;"></i>
+          <span style="font-size: 1.45rem; font-weight: 900; color: #0f172a; letter-spacing: -0.02em;">3.6M+ Trees</span>
+          <i class="fa-solid fa-earth-americas" style="color: #0284c7; font-size: 1.15rem;"></i>
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 700; color: #1e293b;">Dot Balls × 19</div>
+        <div style="font-size: 0.68rem; color: #94a3b8; margin-top: 0.15rem;">UN SDG 13 &amp; 15</div>
+      </div>
 
     </div>
   </div>
 
-  <!-- Metrics Strip -->
-  <div class="lp-metrics-strip">
-    <div class="lp-metric">
-      <div class="lp-metric-val orange">570+</div>
-      <div class="lp-metric-label">Batsman Profiles</div>
-      <div class="lp-metric-sub">Clean population dataset</div>
-    </div>
-    <div class="lp-metric">
-      <div class="lp-metric-val blue">1,247</div>
-      <div class="lp-metric-label">Match Files</div>
-      <div class="lp-metric-sub">Cricsheet 2008–2025</div>
-    </div>
-    <div class="lp-metric">
-      <div class="lp-metric-val gold">3</div>
-      <div class="lp-metric-label">ML Models</div>
-      <div class="lp-metric-sub">3 algorithms × 5 datasets</div>
-    </div>
-    <div class="lp-metric">
-      <div class="lp-metric-val green">3.6M+</div>
-      <div class="lp-metric-label">Trees Planted 🌳</div>
-      <div class="lp-metric-sub">Dot Balls × 19</div>
-    </div>
-  </div>
+  <!-- 3. EDITORIAL "TRENDING NOW" ANALYTICS SECTION (Matches Reference 1 Large + 3 Stacked Cards) -->
+  <div style="background: #ffffff; padding: 4.5rem 5vw;">
+    <div style="max-width: 1260px; margin: 0 auto;">
+      <div style="font-size: 0.7rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #64748b; margin-bottom: 0.4rem;">
+        OUR ANALYTICS
+      </div>
+      <h2 style="font-size: clamp(1.9rem, 3.2vw, 2.5rem); font-weight: 900; color: #0f172a; margin: 0 0 2.25rem 0; letter-spacing: -0.02em;">
+        Trending now
+      </h2>
 
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2.25rem; align-items: start;">
 
+        <!-- Left Large Featured Visual Card (Distribution & Box Plot) -->
+        <div onclick="document.getElementById('lp-hero-enter').click()" style="cursor: pointer;">
+          <div style="position: relative; border-radius: 6px; overflow: hidden; background: #070709; margin-bottom: 1.25rem; box-shadow: 0 12px 28px rgba(15,23,42,0.12);">
+            <span style="position: absolute; top: 14px; left: 14px; background: #facc15; color: #0f172a; font-size: 0.65rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 999px;">
+              DISTRIBUTION
+            </span>
+            <img src="/assets/images/chart12_distribution_boxplot.png" alt="Efficiency Score Histogram and Franchise Box Plot" style="width: 100%; height: 320px; object-fit: contain; display: block; padding: 0.75rem;">
+          </div>
+          <div style="display: flex; gap: 1.1rem; align-items: flex-start;">
+            <div style="text-align: center; min-width: 42px;">
+              <div style="font-size: 1.75rem; font-weight: 900; color: #0f172a; line-height: 1;">03</div>
+              <div style="font-size: 0.68rem; font-weight: 700; color: #64748b; text-transform: uppercase; margin-top: 0.2rem;">EDA</div>
+            </div>
+            <div>
+              <h3 style="font-size: 1.25rem; font-weight: 800; color: #0f172a; line-height: 1.3; margin: 0 0 0.5rem 0;">
+                Efficiency Score Histogram &amp; Top-8 IPL Franchise Box Plot
+              </h3>
+              <p style="font-size: 0.86rem; color: #64748b; line-height: 1.6; margin: 0;">
+                Visualizing median, interquartile range (IQR), and outlier spread across franchises alongside the full population distribution. Click to explore interactively.
+              </p>
+            </div>
+          </div>
+        </div>
 
-  <!-- Tech Stack -->
-  <div class="lp-tech-section">
-    <div class="lp-tech-label">Built With</div>
-    <div class="lp-tech-chips">
-      <span class="lp-chip"><i class="fa-brands fa-python"></i> Python 3</span>
-      <span class="lp-chip"><i class="fa-solid fa-flask"></i> Flask</span>
-      <span class="lp-chip"><i class="fa-solid fa-table"></i> Pandas</span>
-      <span class="lp-chip"><i class="fa-solid fa-robot"></i> scikit-learn</span>
-      <span class="lp-chip"><i class="fa-solid fa-bolt"></i> XGBoost</span>
-      <span class="lp-chip"><i class="fa-solid fa-chart-bar"></i> Chart.js</span>
-      <span class="lp-chip"><i class="fa-solid fa-image"></i> Matplotlib</span>
-      <span class="lp-chip"><i class="fa-solid fa-database"></i> Cricsheet</span>
-      <span class="lp-chip"><i class="fa-solid fa-seedling"></i> UN SDG 13 &amp; 15</span>
+        <!-- Right 3 Stacked Horizontal Analytics Cards -->
+        <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+
+          <div onclick="document.getElementById('lp-hero-enter').click()" style="display: flex; gap: 1.15rem; align-items: center; cursor: pointer;">
+            <img src="/assets/images/chart11_season_trends.png" alt="Trend Analysis" style="width: 138px; height: 102px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #070709;">
+            <div>
+              <div style="font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0f172a; margin-bottom: 0.3rem;">
+                TREND ANALYSIS &nbsp;·&nbsp; <span style="color: #94a3b8; font-weight: 600;">2008–2026</span>
+              </div>
+              <div style="font-size: 1.02rem; font-weight: 800; color: #0f172a; line-height: 1.35;">
+                Season-by-season IPL runs, strike rate &amp; Green Dot Ball trends
+              </div>
+            </div>
+          </div>
+
+          <div onclick="document.getElementById('lp-hero-enter').click()" style="display: flex; gap: 1.15rem; align-items: center; cursor: pointer;">
+            <img src="/assets/images/chart13_correlation_heatmap.png" alt="Correlation Heatmap" style="width: 138px; height: 102px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #070709;">
+            <div>
+              <div style="font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0f172a; margin-bottom: 0.3rem;">
+                CORRELATION &nbsp;·&nbsp; <span style="color: #94a3b8; font-weight: 600;">PEARSON r</span>
+              </div>
+              <div style="font-size: 1.02rem; font-weight: 800; color: #0f172a; line-height: 1.35;">
+                Feature correlation heatmap across batting &amp; sustainability metrics
+              </div>
+            </div>
+          </div>
+
+          <div onclick="document.getElementById('lp-hero-enter').click()" style="display: flex; gap: 1.15rem; align-items: center; cursor: pointer;">
+            <img src="/assets/images/chart5_sampling_r2.png" alt="ML Sampling Comparison" style="width: 138px; height: 102px; object-fit: cover; border-radius: 6px; flex-shrink: 0; background: #070709;">
+            <div>
+              <div style="font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: #0f172a; margin-bottom: 0.3rem;">
+                ML MODELS &amp; GESTALT &nbsp;·&nbsp; <span style="color: #94a3b8; font-weight: 600;">R² = 1.00</span>
+              </div>
+              <div style="font-size: 1.02rem; font-weight: 800; color: #0f172a; line-height: 1.35;">
+                Linear Regression, Random Forest &amp; XGBoost across 4 samplers
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
   </div>
 
   <!-- Footer -->
-  <footer class="lp-footer">
+  <footer class="lp-footer" style="background: #0d0f12; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.08);">
     &copy; <span id="lp-year"></span> Howzat! &nbsp;|&nbsp;
     IPL Green Dot Ball Sustainability &amp; Batsman Efficiency Research &nbsp;|&nbsp;
-    Cricsheet 2008–2025
+    Cricsheet 2008–2026
   </footer>
 
   <!-- Back to Top -->
@@ -216,57 +359,181 @@
       ══════════════════════════════════ -->
       <section id="dashboard" class="dashboard-section active">
 
-        <div class="page-header">
-          <div class="page-header-title">📊 Analytics Overview</div>
-          <div class="page-header-sub">Real-time IPL batsman efficiency metrics from 1,247 match files (2008–2025)</div>
-        </div>
+        <!-- Editorial Cricket Hero Banner (Inspired by Sports Editorial Layout) -->
+        <div class="glass-panel" style="margin-bottom: 1.75rem; padding: 2.25rem; background: linear-gradient(135deg, rgba(16, 48, 32, 0.92) 0%, rgba(12, 18, 22, 0.96) 60%, rgba(10, 28, 20, 0.92) 100%); border: 1px solid rgba(0, 255, 102, 0.25); position: relative; overflow: hidden;">
+          <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:1.5rem;">
+            <div style="max-width: 680px;">
+              <div style="display:inline-flex; align-items:center; gap:0.5rem; font-size:0.72rem; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent-green); background:rgba(0,255,102,0.1); border:1px solid rgba(0,255,102,0.28); padding:0.3rem 0.75rem; border-radius:999px; margin-bottom:0.85rem;">
+                <i class="fa-solid fa-leaf"></i> IPL Green Dot Ball Analytics · DAV Rubric Showcase
+              </div>
+              <h1 style="font-size: clamp(2rem, 4vw, 3.1rem); font-weight: 900; letter-spacing: -0.02em; line-height: 1.05; margin: 0 0 0.75rem 0; color: #ffffff; text-transform: uppercase;">
+                ANALYZE STRONG.<br><span style="color: var(--accent-green);">DATA TO IMPACT.</span>
+              </h1>
+              <p style="font-size: 0.95rem; color: #cbd5e1; line-height: 1.6; margin: 0;">
+                End-to-end IPL cricket analytics (2008–2026) combining <strong>Data Preparation</strong>, <strong>Time-Series Trends</strong>, <strong>Distribution Box Plots</strong>, <strong>Correlation Heatmaps</strong>, <strong>Gestalt UI</strong>, and <strong>ML Sampling</strong>.
+              </p>
+            </div>
 
-        <!-- The Research Intro -->
-        <div class="glass-panel" style="margin-bottom: 2rem;">
-          <h2 class="lp-section-title" style="font-size:1.6rem; margin-bottom:1.5rem; text-align:left;">Statistical Inference in Cricket Analytics</h2>
-          <div style="margin:0; text-align:left;">
-            <div class="lp-about-text">
-              <p>
-                This project analyses real ball-by-ball IPL data from <strong>Cricsheet</strong> (2008–2025)
-                to evaluate how four different statistical sampling strategies influence the accuracy
-                of machine learning models trained to predict <strong>Batting Efficiency Scores</strong>.
-              </p>
-              <p>
-                Three regression algorithms — <strong>Linear Regression</strong>, <strong>Random Forest</strong>,
-                and <strong>XGBoost</strong> — are trained independently on each sampled subset and on
-                the full population, yielding 3 distinct models that are evaluated on a common
-                gold-standard held-out test set.
-              </p>
-              <p>
-                Beyond performance, every player's dot-ball count is linked to a reforestation initiative:
-                the <strong>Green Dot Ball Sustainability Initiative</strong>, aligning this cricket analytics
-                study with <strong>UN SDG 13</strong> (Climate Action) and <strong>SDG 15</strong> (Life on Land).
-              </p>
+            <!-- Global Interactive Franchise Filter -->
+            <div style="background: rgba(7, 10, 14, 0.75); border: 1px solid rgba(255,255,255,0.12); border-radius: 12px; padding: 1rem 1.15rem; min-width: 260px;">
+              <label for="ov-team-filter" style="display:block; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--accent-green); margin-bottom:0.45rem;">
+                <i class="fa-solid fa-filter"></i> Filter Global Dashboard
+              </label>
+              <select id="ov-team-filter" style="width:100%; background:#11161d; color:#ffffff; border:1px solid rgba(255,255,255,0.18); border-radius:8px; padding:0.55rem 0.75rem; font-size:0.85rem; font-weight:600; cursor:pointer;">
+                <option value="">All IPL Franchises (Global)</option>
+              </select>
+              <div id="ov-scope-badge" style="font-size:0.74rem; color:var(--text-muted); margin-top:0.45rem;">
+                Showing full IPL population (2008–2026)
+              </div>
+            </div>
+          </div>
+
+          <!-- Bold Editorial Stats Strip -->
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1.75rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,0.1);">
+            <div>
+              <div style="font-size: 2rem; font-weight: 900; color: var(--accent-green); line-height:1;" id="hero-pop-size">—</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; font-weight: 600;">Clean Batsman Profiles</div>
+            </div>
+            <div>
+              <div style="font-size: 2rem; font-weight: 900; color: #ffffff; line-height:1;">19</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; font-weight: 600;">IPL Seasons (2008–2026)</div>
+            </div>
+            <div>
+              <div style="font-size: 2rem; font-weight: 900; color: var(--accent-blue, #00ccff); line-height:1;" id="hero-sample-size">150</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; font-weight: 600;">Sample Size (4 Methods)</div>
+            </div>
+            <div>
+              <div style="font-size: 2rem; font-weight: 900; color: var(--accent-orange, #ff5500); line-height:1;" id="hero-models">3</div>
+              <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 0.3rem; font-weight: 600;">ML Regressors (LR · RF · XGB)</div>
             </div>
           </div>
         </div>
 
-        <div class="hero-counters" style="grid-template-columns: repeat(3, 1fr);">
-          <div class="counter-card">
-            <div class="card-accent"></div>
-            <div class="counter-card-icon"><i class="fa-solid fa-users"></i></div>
-            <div class="counter-label">Population Size</div>
-            <div class="counter-val" id="hero-pop-size">—</div>
-            <div class="counter-subtext">Clean batsman profiles</div>
+        <!-- 01. DATA IMPORT & PREPARATION + 02. TREND ANALYSIS -->
+        <div class="grid-2" style="margin-bottom: 1.75rem; align-items: stretch;">
+          <div class="glass-panel" style="display:flex; flex-direction:column; justify-content:space-between;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:700; color:var(--accent-green); text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.35rem;">01 · Data Import &amp; Preparation</div>
+              <h3 style="margin:0 0 0.65rem 0; font-size:1.15rem;">Cricsheet Global Pipeline (Python &amp; Power BI Ready)</h3>
+              <p style="font-size:0.84rem; color:var(--text-secondary); line-height:1.55; margin-bottom:1rem;">
+                1,247 raw match CSVs are parsed, deduplicated, and cleaned by removing inactive profiles (&lt;15 balls faced), imputing missing teams, and engineering <code>Strike_Rate</code>, <code>Dot_Ball_Percentage</code>, <code>Trees_Planted</code>, and <code>Efficiency_Score</code> into <code>dataset.csv</code> and <code>season_trends.csv</code>.
+              </p>
+            </div>
+            <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:0.75rem;">
+              <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:0.75rem;">
+                <div style="font-size:0.7rem; color:var(--text-muted);">Raw Matches</div>
+                <div style="font-size:1.25rem; font-weight:800; color:#fff;">1,247</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:0.75rem;">
+                <div style="font-size:0.7rem; color:var(--text-muted);">Clean Profiles</div>
+                <div style="font-size:1.25rem; font-weight:800; color:var(--accent-green);" id="ov-clean-count">570</div>
+              </div>
+              <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:8px; padding:0.75rem;">
+                <div style="font-size:0.7rem; color:var(--text-muted);">Mean Efficiency</div>
+                <div style="font-size:1.25rem; font-weight:800; color:#00ccff;" id="ov-mean-eff">—</div>
+              </div>
+            </div>
           </div>
-          <div class="counter-card blue">
-            <div class="card-accent"></div>
-            <div class="counter-card-icon"><i class="fa-solid fa-vial"></i></div>
-            <div class="counter-label">Sample Size (n)</div>
-            <div class="counter-val" id="hero-sample-size">150</div>
-            <div class="counter-subtext">SRS · Systematic · Stratified · Cluster</div>
+
+          <div class="glass-panel">
+            <div style="font-size:0.72rem; font-weight:700; color:#00ccff; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.35rem;">02 · Trend Analysis (2008–2026)</div>
+            <h3 style="margin:0 0 0.75rem 0; font-size:1.15rem;">Season-by-Season Runs &amp; Trees Planted (Line &amp; Area)</h3>
+            <div style="height: 250px;"><canvas id="ov-chart-trends"></canvas></div>
           </div>
-          <div class="counter-card gold">
-            <div class="card-accent"></div>
-            <div class="counter-card-icon"><i class="fa-solid fa-robot"></i></div>
-            <div class="counter-label">Models Used</div>
-            <div class="counter-val" id="hero-models">3</div>
-            <div class="counter-subtext">LR · RF · XGBoost</div>
+        </div>
+
+        <!-- 03. DISTRIBUTION ANALYSIS (HISTOGRAM + BOX PLOT) -->
+        <div class="glass-panel" style="margin-bottom: 1.75rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:700; color:var(--accent-green); text-transform:uppercase; letter-spacing:0.08em;">03 · Distribution Analysis</div>
+              <h3 style="margin:0.2rem 0 0 0; font-size:1.15rem;">Efficiency Score Frequency (Histogram) &amp; Franchise Spread (Box Plot)</h3>
+            </div>
+            <div id="ov-dist-insight" style="font-size:0.8rem; color:var(--text-secondary);">Loading distribution stats…</div>
+          </div>
+          <div class="grid-2" style="gap:1.25rem; align-items:center;">
+            <div class="chart-wrapper" style="margin:0;">
+              <div style="font-size:0.82rem; font-weight:600; margin-bottom:0.65rem; color:var(--text-secondary)">Interactive Efficiency Score Histogram</div>
+              <div style="height: 280px;"><canvas id="ov-chart-hist"></canvas></div>
+            </div>
+            <div class="chart-wrapper static" style="margin:0;">
+              <img src="/assets/images/chart12_distribution_boxplot.png" alt="Efficiency Score Histogram and Team Box Plot" style="width:100%; border-radius:8px;">
+              <div class="chart-caption">Population Histogram &amp; Top-8 IPL Franchise Box Plot (Median, IQR &amp; Outliers)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 04. CORRELATION ANALYSIS (SCATTER + HEATMAP) -->
+        <div class="glass-panel" style="margin-bottom: 1.75rem;">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+            <div>
+              <div style="font-size:0.72rem; font-weight:700; color:#ff5500; text-transform:uppercase; letter-spacing:0.08em;">04 · Correlation Analysis</div>
+              <h3 style="margin:0.2rem 0 0 0; font-size:1.15rem;">Variable Relationships (Scatter Plot &amp; Pearson r Heatmap)</h3>
+            </div>
+            <div id="ov-corr-summary" style="font-size:0.8rem; color:var(--text-secondary);">Loading Pearson correlation insights…</div>
+          </div>
+          <div class="grid-2" style="gap:1.25rem; align-items:center;">
+            <div class="chart-wrapper" style="margin:0;">
+              <div style="font-size:0.82rem; font-weight:600; margin-bottom:0.65rem; color:var(--text-secondary)">Interactive Runs vs Dot Balls Scatter</div>
+              <div style="height: 290px;"><canvas id="ov-chart-scatter"></canvas></div>
+            </div>
+            <div class="chart-wrapper static" style="margin:0;">
+              <img src="/assets/images/chart13_correlation_heatmap.png" alt="Pearson Correlation Heatmap" style="width:100%; border-radius:8px;">
+              <div class="chart-caption">Pearson Correlation Heatmap (Runs, Balls, Dots, Avg, SR, Dot %, Trees, Efficiency)</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 05. GESTALT PRINCIPLES APPLIED -->
+        <div class="glass-panel" style="margin-bottom: 1.75rem;">
+          <div style="font-size:0.72rem; font-weight:700; color:#00ccff; text-transform:uppercase; letter-spacing:0.08em; margin-bottom:0.3rem;">05 · Visual Perception &amp; UX</div>
+          <h3 style="margin:0 0 1rem 0; font-size:1.15rem;">Application of Gestalt Principles in Dashboard Design</h3>
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap:0.9rem;">
+            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+              <div style="font-weight:700; color:var(--accent-green); font-size:0.85rem; margin-bottom:0.35rem;">Figure-Ground</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">Deep stadium canvas (<code>#070709</code>) elevates glassmorphic cards and neon data series.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+              <div style="font-weight:700; color:#00ccff; font-size:0.85rem; margin-bottom:0.35rem;">Proximity</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">Related KPIs, filters, and paired charts are grouped within tight grid sections.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+              <div style="font-weight:700; color:#ff5500; font-size:0.85rem; margin-bottom:0.35rem;">Similarity</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">Consistent color coding: Green = Sustainability/XGB, Blue = LR/Dist, Orange = RF/SR.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+              <div style="font-weight:700; color:#cc33ff; font-size:0.85rem; margin-bottom:0.35rem;">Closure</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">Bordered card containers enclose each chart and insight into a self-contained unit.</div>
+            </div>
+            <div style="background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px; padding:1rem;">
+              <div style="font-weight:700; color:#ffffff; font-size:0.85rem; margin-bottom:0.35rem;">Continuity</div>
+              <div style="font-size:0.78rem; color:var(--text-secondary); line-height:1.5;">2008–2026 trend lines, scatter fits, and numbered 01–06 flow guide eye movement.</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 06. EDITORIAL QUICK-EXPLORE CARDS (Matches Reference Bottom 3-Column Strip) -->
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:1rem; margin-bottom: 1.75rem;">
+          <div class="glass-panel" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="document.querySelector('.nav-item[data-section=results]').click()">
+            <div>
+              <div style="font-size:0.7rem; font-weight:700; color:var(--accent-green); text-transform:uppercase;">06 · ML &amp; Charts</div>
+              <div style="font-size:1rem; font-weight:700; margin-top:0.2rem;">Explore All 13 Charts &amp; R²</div>
+            </div>
+            <span style="width:34px; height:34px; border-radius:8px; background:rgba(0,255,102,0.15); color:var(--accent-green); display:flex; align-items:center; justify-content:center; font-weight:800;">↗</span>
+          </div>
+          <div class="glass-panel" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="document.querySelector('.nav-item[data-section=leaderboard]').click()">
+            <div>
+              <div style="font-size:0.7rem; font-weight:700; color:#00ccff; text-transform:uppercase;">Player Rankings</div>
+              <div style="font-size:1rem; font-weight:700; margin-top:0.2rem;">Search 570 Batsman Profiles</div>
+            </div>
+            <span style="width:34px; height:34px; border-radius:8px; background:rgba(0,204,255,0.15); color:#00ccff; display:flex; align-items:center; justify-content:center; font-weight:800;">↗</span>
+          </div>
+          <div class="glass-panel" style="cursor:pointer; display:flex; justify-content:space-between; align-items:center;" onclick="document.querySelector('.nav-item[data-section=sdg]').click()">
+            <div>
+              <div style="font-size:0.7rem; font-weight:700; color:#ff5500; text-transform:uppercase;">UN SDG 13 &amp; 15</div>
+              <div style="font-size:1rem; font-weight:700; margin-top:0.2rem;">Green Dot Ball Impact</div>
+            </div>
+            <span style="width:34px; height:34px; border-radius:8px; background:rgba(255,85,0,0.15); color:#ff5500; display:flex; align-items:center; justify-content:center; font-weight:800;">↗</span>
           </div>
         </div>
 
@@ -610,6 +877,32 @@
 
           <!-- Interactive -->
           <div class="viz-view-content active" id="viz-interactive">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.25rem; padding:0.9rem 1rem; background:rgba(255,255,255,0.03); border:1px solid var(--border); border-radius:10px;">
+              <div>
+                <div style="font-size:0.9rem; font-weight:700; color:var(--text-primary)">Exploratory Data Analysis (Trends · Distribution · Correlation)</div>
+                <div id="eda-corr-summary" style="font-size:0.78rem; color:var(--text-muted); margin-top:0.2rem">Loading correlation &amp; distribution insights…</div>
+              </div>
+              <div style="display:flex; align-items:center; gap:0.6rem;">
+                <label for="eda-team-filter" style="font-size:0.8rem; color:var(--text-secondary); font-weight:600;">Filter Franchise:</label>
+                <select id="eda-team-filter" style="background:var(--bg-card); color:var(--text-primary); border:1px solid var(--border); border-radius:6px; padding:0.4rem 0.75rem; font-size:0.8rem;">
+                  <option value="">All IPL Teams (Global)</option>
+                </select>
+              </div>
+            </div>
+            <div class="charts-grid" style="margin-bottom:1.5rem;">
+              <div class="chart-wrapper">
+                <div style="font-size:0.85rem; font-weight:600; margin-bottom:0.75rem; color:var(--text-secondary)">Season-by-Season Trend (Runs &amp; Trees Planted, Area/Line)</div>
+                <div style="height: 270px"><canvas id="chart-season-trends"></canvas></div>
+              </div>
+              <div class="chart-wrapper">
+                <div style="font-size:0.85rem; font-weight:600; margin-bottom:0.75rem; color:var(--text-secondary)">Efficiency Score Distribution (Histogram)</div>
+                <div style="height: 270px"><canvas id="chart-efficiency-hist"></canvas></div>
+              </div>
+              <div class="chart-wrapper">
+                <div style="font-size:0.85rem; font-weight:600; margin-bottom:0.75rem; color:var(--text-secondary)">Runs vs Dot Balls Correlation (Scatter)</div>
+                <div style="height: 270px"><canvas id="chart-correlation-scatter"></canvas></div>
+              </div>
+            </div>
             <div class="charts-grid">
               <div class="chart-wrapper">
                 <div style="font-size:0.85rem; font-weight:600; margin-bottom:0.75rem; color:var(--text-secondary)">Model Accuracy (Avg R²)</div>
@@ -681,6 +974,18 @@
               <div class="chart-wrapper static">
                 <img src="/assets/images/chart10_final_ranking.png" alt="Final Ranking">
                 <div class="chart-caption">Final Player Efficiency Ranking</div>
+              </div>
+              <div class="chart-wrapper static">
+                <img src="/assets/images/chart11_season_trends.png" alt="Season-by-Season Trends">
+                <div class="chart-caption">Season-by-Season Trends (2008–2026 Line &amp; Area)</div>
+              </div>
+              <div class="chart-wrapper static">
+                <img src="/assets/images/chart12_distribution_boxplot.png" alt="Distribution Histogram and Team Box Plot">
+                <div class="chart-caption">Efficiency Distribution (Histogram &amp; Team Box Plot)</div>
+              </div>
+              <div class="chart-wrapper static">
+                <img src="/assets/images/chart13_correlation_heatmap.png" alt="Pearson Correlation Heatmap">
+                <div class="chart-caption">Feature Correlation Heatmap (Pearson r)</div>
               </div>
             </div>
           </div>

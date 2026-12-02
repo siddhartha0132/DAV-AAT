@@ -440,12 +440,82 @@ def player_comparison():
         }
     })
 
+# API: Exploratory Data Analysis (Trends, Distributions, Correlations) with optional Team filter
+@app.route('/api/eda')
+def get_eda():
+    team_filter = request.args.get('team', '').strip()
+    df = pd.read_csv("dataset/dataset.csv")
+    teams = sorted(df["Team"].dropna().unique().tolist())
+
+    filtered_df = df[df["Team"] == team_filter] if team_filter else df
+    if filtered_df.empty:
+        filtered_df = df
+
+    # 1. Season-by-season trends
+    trends_data = {"seasons": [], "runs": [], "trees": [], "strike_rate": [], "dot_pct": []}
+    season_path = "dataset/season_trends.csv"
+    if os.path.exists(season_path):
+        st_df = pd.read_csv(season_path)
+        if team_filter:
+            st_sub = st_df[st_df["Team"] == team_filter]
+            if not st_sub.empty:
+                st_df = st_sub
+        yearly = st_df.groupby("Season", as_index=False).agg({
+            "Runs": "sum",
+            "Dot_Balls": "sum",
+            "Balls_Faced": "sum",
+            "Trees_Planted": "sum",
+        }).sort_values("Season")
+        yearly["Strike_Rate"] = ((yearly["Runs"] / yearly["Balls_Faced"]) * 100).round(2)
+        yearly["Dot_Ball_Pct"] = ((yearly["Dot_Balls"] / yearly["Balls_Faced"]) * 100).round(2)
+        trends_data = {
+            "seasons": yearly["Season"].astype(int).tolist(),
+            "runs": yearly["Runs"].astype(int).tolist(),
+            "trees": yearly["Trees_Planted"].astype(int).tolist(),
+            "strike_rate": yearly["Strike_Rate"].tolist(),
+            "dot_pct": yearly["Dot_Ball_Pct"].tolist(),
+        }
+
+    # 2. Distribution histogram (Efficiency Score)
+    counts, bins = np.histogram(filtered_df["Efficiency_Score"], bins=15, range=(0, 100))
+    bin_labels = [f"{int(bins[i])}-{int(bins[i+1])}" for i in range(len(counts))]
+    dist_data = {
+        "labels": bin_labels,
+        "counts": counts.astype(int).tolist(),
+        "mean": round(float(filtered_df["Efficiency_Score"].mean()), 2),
+        "median": round(float(filtered_df["Efficiency_Score"].median()), 2),
+        "std": round(float(filtered_df["Efficiency_Score"].std(ddof=0)), 2),
+        "count": int(len(filtered_df)),
+    }
+
+    # 3. Scatter sample & Pearson correlations
+    scatter_df = filtered_df[["Player_Name", "Team", "Dot_Balls", "Runs", "Strike_Rate", "Efficiency_Score"]].head(300)
+    corr_cols = ["Runs", "Dot_Balls", "Batting_Average", "Strike_Rate", "Dot_Ball_Percentage", "Trees_Planted", "Efficiency_Score"]
+    corr_matrix = filtered_df[corr_cols].corr().fillna(0).round(3)
+
+    return jsonify({
+        "team": team_filter or "All Teams",
+        "teams": teams,
+        "trends": trends_data,
+        "distribution": dist_data,
+        "scatter": scatter_df.to_dict(orient="records"),
+        "correlations": {
+            "runs_vs_dots": float(corr_matrix.loc["Runs", "Dot_Balls"]),
+            "sr_vs_efficiency": float(corr_matrix.loc["Strike_Rate", "Efficiency_Score"]),
+            "runs_vs_efficiency": float(corr_matrix.loc["Runs", "Efficiency_Score"]),
+            "trees_vs_efficiency": float(corr_matrix.loc["Trees_Planted", "Efficiency_Score"]),
+            "dotpct_vs_sr": float(corr_matrix.loc["Dot_Ball_Percentage", "Strike_Rate"]),
+        }
+    })
+
+
 # API: Dynamic Execution Pipeline
 @app.route('/api/run-pipeline', methods=['POST'])
 def run_pipeline():
     def generate():
         scripts = [
             ("preprocessing/aggregate_data.py", "Data Aggregation (parsing cricsheet matches)"),
+            ("preprocessing/season_trends.py", "Season-Wise Trend Extraction (2008-2026)"),
             ("preprocessing/data_cleaning.py", "Data Cleansing and Feature Normalization"),
             ("sampling/sampling_methods.py", "Sampling Extraction (SRS, Sys, Strat, Cluster)"),
             ("models/model_training.py", "ML Regressor Training (LR, RF, XGBoost on all sets)"),

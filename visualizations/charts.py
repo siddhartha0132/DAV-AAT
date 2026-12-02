@@ -329,5 +329,115 @@ def generate_all_charts():
     plt.close()
     print("✔ Chart saved: chart10_final_ranking.png")
 
+    # ----------------------------------------------------
+    # Chart 11: Season-by-Season Trend Analysis (Line & Area)
+    # ----------------------------------------------------
+    season_path = "dataset/season_trends.csv"
+    if os.path.exists(season_path):
+        st_df = pd.read_csv(season_path)
+        yearly = st_df.groupby("Season", as_index=False).agg({
+            "Runs": "sum",
+            "Dot_Balls": "sum",
+            "Balls_Faced": "sum",
+            "Trees_Planted": "sum",
+        }).sort_values("Season")
+        yearly["Strike_Rate"] = (yearly["Runs"] / yearly["Balls_Faced"]) * 100
+        yearly["Dot_Ball_Pct"] = (yearly["Dot_Balls"] / yearly["Balls_Faced"]) * 100
+
+        fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(9, 6.5), sharex=True)
+        ax1.plot(yearly["Season"], yearly["Trees_Planted"] / 1000.0, color=NEON_GREEN, marker="o", lw=2, label="Trees Planted (k)")
+        ax1.fill_between(yearly["Season"], yearly["Trees_Planted"] / 1000.0, alpha=0.18, color=NEON_GREEN)
+        ax1.plot(yearly["Season"], yearly["Runs"] / 1000.0, color=ACCENT_BLUE, marker="s", lw=2, label="Total Runs (k)")
+        ax1.fill_between(yearly["Season"], yearly["Runs"] / 1000.0, alpha=0.12, color=ACCENT_BLUE)
+        ax1.set_title("IPL Season-by-Season Trends (Runs & Green Dot Ball Impact)", pad=12, fontweight="bold")
+        ax1.set_ylabel("Volume (Thousands)")
+        ax1.grid(True, linestyle=":", alpha=0.5)
+        ax1.legend(loc="upper left", fontsize=8.5)
+
+        ax2.plot(yearly["Season"], yearly["Strike_Rate"], color=NEON_ORANGE, marker="o", lw=2, label="League Strike Rate")
+        ax2.fill_between(yearly["Season"], yearly["Strike_Rate"], yearly["Strike_Rate"].min() - 2, alpha=0.15, color=NEON_ORANGE)
+        ax2.set_xlabel("IPL Season")
+        ax2.set_ylabel("Strike Rate")
+        ax2.set_xticks(yearly["Season"])
+        ax2.tick_params(axis="x", rotation=45)
+        ax2.grid(True, linestyle=":", alpha=0.5)
+        ax2.legend(loc="upper left", fontsize=8.5)
+
+        plt.tight_layout()
+        plt.savefig(os.path.join(img_dir, "chart11_season_trends.png"), dpi=150, facecolor=BG_COLOR)
+        plt.close()
+        print("✔ Chart saved: chart11_season_trends.png")
+
+    # ----------------------------------------------------
+    # Chart 12: Distribution Analysis (Histogram + Team Box Plot)
+    # ----------------------------------------------------
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11, 5.5))
+
+    scores = population["Efficiency_Score"]
+    ax1.hist(scores, bins=20, color=ACCENT_BLUE, edgecolor=BG_COLOR, alpha=0.85)
+    ax1.axvline(scores.mean(), color=NEON_GREEN, linestyle="--", lw=1.8, label=f"Mean: {scores.mean():.2f}")
+    ax1.axvline(scores.median(), color=NEON_ORANGE, linestyle=":", lw=1.8, label=f"Median: {scores.median():.2f}")
+    ax1.set_title("Efficiency Score Histogram (Population)", pad=12, fontweight="bold")
+    ax1.set_xlabel("Efficiency Score (0 - 100)")
+    ax1.set_ylabel("Player Frequency")
+    ax1.grid(True, linestyle=":", alpha=0.5)
+    ax1.legend(fontsize=8.5)
+
+    top_teams = population["Team"].value_counts().head(8).index.tolist()
+    box_data = [population.loc[population["Team"] == t, "Efficiency_Score"].values for t in top_teams]
+    short_names = ["".join(w[0] for w in t.split() if w[0].isupper()) or t[:3] for t in top_teams]
+    bp = ax2.boxplot(
+        box_data,
+        labels=short_names,
+        patch_artist=True,
+        boxprops=dict(facecolor="#1b263b", color=ACCENT_BLUE),
+        medianprops=dict(color=NEON_GREEN, linewidth=2),
+        whiskerprops=dict(color=MUTED_TEXT),
+        capprops=dict(color=MUTED_TEXT),
+        flierprops=dict(marker="o", markerfacecolor=NEON_ORANGE, markersize=4, alpha=0.6)
+    )
+    ax2.set_title("Efficiency Score Spread by Franchise (Box Plot)", pad=12, fontweight="bold")
+    ax2.set_xlabel("IPL Franchise (Top 8 by Roster Size)")
+    ax2.set_ylabel("Efficiency Score")
+    ax2.grid(True, axis="y", linestyle=":", alpha=0.5)
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(img_dir, "chart12_distribution_boxplot.png"), dpi=150, facecolor=BG_COLOR)
+    plt.close()
+    print("✔ Chart saved: chart12_distribution_boxplot.png")
+
+    # ----------------------------------------------------
+    # Chart 13: Correlation Heatmap
+    # ----------------------------------------------------
+    corr_cols = [
+        "Runs", "Balls_Faced", "Dot_Balls", "Batting_Average",
+        "Strike_Rate", "Dot_Ball_Percentage", "Trees_Planted", "Efficiency_Score"
+    ]
+    corr_labels = ["Runs", "Balls", "Dots", "Avg", "SR", "Dot %", "Trees", "Efficiency"]
+    corr_mat = population[corr_cols].corr().values
+
+    fig, ax = plt.subplots(figsize=(8.5, 6.8))
+    im = ax.imshow(corr_mat, cmap="coolwarm", vmin=-1, vmax=1)
+    cbar = plt.colorbar(im, ax=ax, fraction=0.046, pad=0.04)
+    cbar.set_label("Pearson Correlation (r)", color=TEXT_COLOR)
+    plt.setp(plt.getp(cbar.ax.axes, "yticklabels"), color=MUTED_TEXT)
+
+    ax.set_xticks(np.arange(len(corr_labels)))
+    ax.set_yticks(np.arange(len(corr_labels)))
+    ax.set_xticklabels(corr_labels, rotation=35, ha="right")
+    ax.set_yticklabels(corr_labels)
+    ax.set_title("Feature Correlation Heatmap (Pearson r)", pad=15, fontweight="bold")
+
+    for i in range(len(corr_labels)):
+        for j in range(len(corr_labels)):
+            val = corr_mat[i, j]
+            txt_color = "#070709" if abs(val) > 0.45 else TEXT_COLOR
+            ax.text(j, i, f"{val:.2f}", ha="center", va="center", color=txt_color, fontsize=8.5, fontweight="bold")
+
+    plt.tight_layout()
+    plt.savefig(os.path.join(img_dir, "chart13_correlation_heatmap.png"), dpi=150, facecolor=BG_COLOR)
+    plt.close()
+    print("✔ Chart saved: chart13_correlation_heatmap.png")
+
 if __name__ == "__main__":
     generate_all_charts()
